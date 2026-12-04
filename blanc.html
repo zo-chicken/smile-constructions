@@ -485,11 +485,13 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
   .hero-paire .etiq{font-size:10px;padding:6px 9px}
   .hero-paire .etiq .plus{display:none}
 }
-/* flèches de chaque côté du bouton logo, pour qu'on comprenne qu'il se fait glisser (demande du fondateur, 04/12/2026) */
-.prise .fl{position:absolute;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--blanc);border:2px solid var(--jaune);display:grid;place-items:center}
-.prise .fl svg{width:15px;height:15px}
-.prise .fl.g{left:-42px}.prise .fl.d{right:-42px}
-@media (max-width:700px){.prise .fl{width:26px;height:26px;margin-top:-13px}.prise .fl svg{width:12px;height:12px}.prise .fl.g{left:-33px}.prise .fl.d{right:-33px}}
+/* bouton du premier écran : flèches collées au logo, sur le même fond jaune, comme les anciens boutons (demande du fondateur, 04/12/2026) */
+.hero-paire .prise{display:flex;align-items:center;justify-content:center;gap:2px;width:136px;margin-left:-68px;border-radius:26px}
+.hero-paire.actif .prise{border-radius:26px}
+.prise .fl{display:grid;place-items:center;flex:none}
+.prise .fl svg{width:20px;height:20px}
+.prise .fl path{stroke-width:3}
+@media (max-width:700px){.hero-paire .prise{width:106px;margin-left:-53px;border-radius:20px}.hero-paire.actif .prise{border-radius:20px}.prise .fl svg{width:16px;height:16px}}
 /*car-css*/
 .car{display:flex;flex-direction:column;gap:18px}
 .car-haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
