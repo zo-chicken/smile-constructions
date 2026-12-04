@@ -485,6 +485,11 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
   .hero-paire .etiq{font-size:10px;padding:6px 9px}
   .hero-paire .etiq .plus{display:none}
 }
+/* flèches de chaque côté du bouton logo, pour qu'on comprenne qu'il se fait glisser (demande du fondateur, 04/12/2026) */
+.prise .fl{position:absolute;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--blanc);border:2px solid var(--jaune);display:grid;place-items:center}
+.prise .fl svg{width:15px;height:15px}
+.prise .fl.g{left:-42px}.prise .fl.d{right:-42px}
+@media (max-width:700px){.prise .fl{width:26px;height:26px;margin-top:-13px}.prise .fl svg{width:12px;height:12px}.prise .fl.g{left:-33px}.prise .fl.d{right:-33px}}
 /*car-css*/
 .car{display:flex;flex-direction:column;gap:18px}
 .car-haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
@@ -563,7 +568,7 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
     <span class="etiq g">Avant<span class="plus"> · le chantier</span></span><span class="etiq d">Après<span class="plus"> · la piscine finie</span></span>
     <input type="range" min="0" max="100" value="50" aria-label="Glisser pour passer du chantier de la piscine à la piscine terminée">
     <span class="ligne" aria-hidden="true"></span>
-    <span class="prise" aria-hidden="true"><svg viewBox="250 0 600 640"><use href="#logo" x="250" y="0" width="600" height="640"/></svg></span>
+    <span class="prise" aria-hidden="true"><span class="fl g"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="#1E1E1C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg viewBox="250 0 600 640"><use href="#logo" x="250" y="0" width="600" height="640"/></svg><span class="fl d"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="#1E1E1C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     <div class="texte">
       <div class="wrap"><div class="panneau verre">
         <h1><span class="x-tous">Tous travaux · tous corps d'état</span><span class="l">Des fondations</span><span class="l">aux <span class="mot">finitions<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 Q150 40 296 6" fill="none" stroke="#F2C233" stroke-width="7" stroke-linecap="round"/></svg></span></span></h1>
