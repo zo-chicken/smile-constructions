@@ -61,6 +61,17 @@
       + '<div class="c-info" hidden><b class="c-info-nom"></b><span class="c-info-dep"></span><a class="c-info-lien" href="#contact">Demander un devis</a></div>';
     var svg = box.querySelector('svg'), info = box.querySelector('.c-info');
     if (reduit && svg.pauseAnimations) svg.pauseAnimations();
+    // Les arcs et les points ne s'animent que quand la carte est à l'écran : hors écran (ou page cachée),
+    // tout est mis en pause pour laisser la page fluide (04/12/2026).
+    if (!reduit && 'IntersectionObserver' in window) {
+      if (svg.pauseAnimations) svg.pauseAnimations();
+      box.classList.add('c-pause');
+      new IntersectionObserver(function (e) {
+        var on = e[0].isIntersecting;
+        box.classList.toggle('c-pause', !on);
+        if (svg.pauseAnimations) { if (on) svg.unpauseAnimations(); else svg.pauseAnimations(); }
+      }).observe(box);
+    }
 
     // pastilles blanches sous les noms, mesurées une fois la carte visible
     var poses = false;

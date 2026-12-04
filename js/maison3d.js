@@ -9,9 +9,11 @@
   if(T.ColorManagement)T.ColorManagement.legacyMode=false;
 
   var r=new T.WebGLRenderer({antialias:true,alpha:true});
-  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  var tactile=matchMedia('(pointer: coarse)').matches; // téléphone, tablette : moins de pixels et d'ombre à calculer
+  r.setPixelRatio(Math.min(devicePixelRatio,tactile?1.5:2));
   r.outputEncoding=T.sRGBEncoding; r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=0.9;
   r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap;
+  r.shadowMap.autoUpdate=false; // les ombres ne bougent que pendant la construction : recalculées seulement à ce moment-là
   box.appendChild(r.domElement);
 
   var sc=new T.Scene();
@@ -25,7 +27,7 @@
 
   sc.add(new T.HemisphereLight(0xdfeeff,0x8a7350,0.9));
   var sol=new T.DirectionalLight(0xfff1d6,2.1); sol.position.set(-18,26,14); sol.castShadow=true;
-  sol.shadow.mapSize.set(2048,2048); var s=sol.shadow.camera; s.left=-22;s.right=22;s.top=22;s.bottom=-22; sol.shadow.bias=-0.0004;
+  sol.shadow.mapSize.set(tactile?1024:2048,tactile?1024:2048); var s=sol.shadow.camera; s.left=-22;s.right=22;s.top=22;s.bottom=-22; sol.shadow.bias=-0.0004;
   sc.add(sol);
 
   function M(c,o){o=o||{};return new T.MeshStandardMaterial({color:c,roughness:o.r!=null?o.r:0.85,metalness:o.m||0,transparent:!!o.t,opacity:o.t||1})}
@@ -139,8 +141,12 @@
   aller(4); // état complet au repos (aperçu, capture)
   if(!reduit){G.forEach(function(g){g.visible=true})}
 
-  (function boucleRendu(now){
-    requestAnimationFrame(boucleRendu);
+  // La maquette ne se dessine que quand elle est à l'écran (et la page visible) : ailleurs sur le site,
+  // elle ne consomme rien (04/12/2026).
+  var aLEcran=false, rendu=0, ombres=2;
+  function boucleRendu(now){
+    if(!aLEcran||document.hidden){rendu=0;return}
+    rendu=requestAnimationFrame(boucleRendu);
     now=now||performance.now();
     anims=anims.filter(function(a){
       var k=Math.max(0,Math.min(1,(now-a.t0)/a.d)), e=ease(k);
@@ -150,6 +156,12 @@
       if(!a.on&&k>=1)a.g.visible=false;
       return k<1;
     });
+    if(anims.length)ombres=2;
+    if(ombres>0){r.shadowMap.needsUpdate=true;ombres--}
     ctl.update(); r.render(sc,cam);
-  })();
+  }
+  function relancer(){if(aLEcran&&!document.hidden&&!rendu)rendu=requestAnimationFrame(boucleRendu)}
+  new IntersectionObserver(function(e){aLEcran=e[0].isIntersecting;relancer()}).observe(box);
+  document.addEventListener('visibilitychange',relancer);
+  ctl.addEventListener('change',relancer);
 })();

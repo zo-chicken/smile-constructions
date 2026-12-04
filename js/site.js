@@ -149,6 +149,41 @@
   var f=document.getElementById('form');
   if(f)f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('merci').hidden=false});
 
+  // ——— bandeau des métiers : en pause hors écran ———
+  if('IntersectionObserver' in window)document.querySelectorAll('.ruban').forEach(function(rb){
+    new IntersectionObserver(function(e){rb.classList.toggle('pause',!e[0].isIntersecting)}).observe(rb);
+  });
+
   afficher();
+
+  // ——— pages instantanées (04/12/2026) ———
+  // Une fois la page d'arrivée affichée et le téléphone au repos, on télécharge discrètement le haut des
+  // autres pages (en-têtes, premiers avant/après, étapes). En ouvrant une page, ses photos sont déjà là.
+  // Rien n'est fait si l'appareil demande d'économiser les données.
+  var cnx=navigator.connection||{};
+  function auRepos(f){if(window.requestIdleCallback)requestIdleCallback(f,{timeout:4000});else setTimeout(f,1500)}
+  function precharger(){
+    if(cnx.saveData||/2g/.test(cnx.effectiveType||''))return;
+    vues.forEach(function(v){
+      if(!v.hidden)return;
+      [].slice.call(v.querySelectorAll('img[data-src]')).filter(function(i){return !i.closest('.car-piste')}).slice(0,4).forEach(function(i){
+        var im=new Image();
+        if(i.sizes)im.sizes=i.sizes;
+        if(i.dataset.srcset)im.srcset=i.dataset.srcset;
+        im.src=i.dataset.src;
+      });
+    });
+    // sur ordinateur, la maison 3D aussi
+    if(matchMedia('(pointer: fine)').matches&&!window.THREE&&window.fetch){
+      ['https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js','https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js'].forEach(function(u){fetch(u,{mode:'cors'}).catch(function(){})});
+    }
+  }
+  window.addEventListener('load',function(){setTimeout(function(){auRepos(precharger)},2500)});
+
+  // ——— visites suivantes : le site reste en mémoire sur l'appareil (sw.js, publié avec le site) ———
+  if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
+
   window.SmileSite={curseur:curseur,lenis:lenis};
 })();
