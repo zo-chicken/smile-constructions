@@ -433,6 +433,11 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .aa .poignee{cursor:grab;touch-action:none;z-index:3}
 .aa.actif .poignee{cursor:grabbing}
 .aa .poignee::after{content:"";position:absolute;inset:-16px;border-radius:50%}
+/* avant / après de chantier : deux photos côte à côte, sans curseur */
+.aa.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));cursor:default;touch-action:auto}
+.aa.duo .moitie{position:relative;margin:0;overflow:hidden;min-width:0}
+.aa.duo .moitie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aa.duo .ligne,.aa.duo .tag{z-index:2}
 /*car-css*/
 .car{display:flex;flex-direction:column;gap:18px}
 .car-haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
@@ -525,16 +530,13 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
         <ul class="preuves"><li class="fort">Tous travaux</li><li><b>15 ans</b> d'expérience</li><li><b>200+</b> chantiers</li><li>Neuf ou rénovation</li></ul>
       </div>
       <div>
-        <div class="aa" data-aa data-invite>
-          <img src="img/maison-apres.jpg" alt="La maison terminée : façade enduite, toiture en tuiles canal, jardin" class="apres" draggable="false">
-          <img src="img/maison-avant.jpg" alt="Le même terrain pendant les fondations" class="avant" draggable="false">
-          <span class="tag g">Fondations</span><span class="tag d">Clés en main</span>
-          <span class="ligne"></span>
-          <span class="poignee" aria-hidden="true"><svg viewBox="0 0 34 20"><use href="#fl"/></svg></span>
-          <span class="illu">Image d'illustration</span>
-          <input type="range" min="0" max="100" value="50" aria-label="Glisser pour comparer le chantier et la maison terminée">
+        <div class="aa duo">
+          <figure class="moitie"><img src="img/realisations/P082-720.webp" srcset="img/realisations/P082-720.webp 720w, img/realisations/P082.webp 1080w" sizes="(max-width:900px) 50vw, 340px" alt="Avant : le terrassement de la piscine, une fouille en terre au fond du jardin" draggable="false"></figure>
+          <figure class="moitie"><img src="img/realisations/P092-720.webp" srcset="img/realisations/P092-720.webp 720w, img/realisations/P092.webp 1080w" sizes="(max-width:900px) 50vw, 340px" alt="Après : la piscine terminée, avec son escalier et sa plage en dalles de pierre" draggable="false"></figure>
+          <span class="tag g">Avant</span><span class="tag d">Après</span>
+          <span class="ligne" aria-hidden="true"></span>
         </div>
-        <p class="indice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5m0 0V9a2 2 0 0 1 4 0v2m0 0a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.3 15a2 2 0 0 1 3.4-2L9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Attrapez le bouton jaune et faites-le glisser</p>
+        <p class="indice">Une piscine dans un jardin&nbsp;: le terrassement, puis le bassin terminé.</p>
       </div>
     </div>
   </section>
@@ -547,8 +549,8 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
       </div>
       <div class="trois" data-monte>
         <a class="offre" href="#services"><img src="img/realisations/P019-720.webp" alt=""><span class="o-t"><b>Maison neuve</b>Du terrain nu à la remise des clés, tous corps d'état.</span></a>
-        <a class="offre" href="#realisations" data-onglet="extension"><img src="img/realisations/P052-720.webp" alt=""><span class="o-t"><b>Agrandissement</b>Extension, surélévation, garage aménagé, raccordés à l'existant.</span></a>
-        <a class="offre" href="#realisations" data-onglet="cuisine"><img src="img/realisations/P075-720.webp" alt=""><span class="o-t"><b>Rénovation intérieure</b>Cuisine, salle de bains, sols, cloisons, électricité.</span></a>
+        <a class="offre" href="#realisations"><img src="img/realisations/P052-720.webp" alt=""><span class="o-t"><b>Agrandissement</b>Extension, surélévation, garage aménagé, raccordés à l'existant.</span></a>
+        <a class="offre" href="#realisations"><img src="img/realisations/P075-720.webp" alt=""><span class="o-t"><b>Rénovation intérieure</b>Cuisine, salle de bains, sols, cloisons, électricité.</span></a>
       </div>
       <div class="appel3d" data-monte>
         <div><h2>Regardez votre maison <span>se construire en 3D</span></h2><p>Une maquette à faire tourner du bout du doigt&nbsp;: fondations, murs, toiture, menuiseries, finitions.</p></div>
@@ -686,32 +688,28 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
     <div class="wrap">
       <p class="sur"><span class="bande">Avant / après</span></p>
       <h1>Le chantier,<br>puis le sourire</h1>
-      <p class="chapo">Faites glisser le bouton jaune de chaque image pour voir la transformation. Images d'illustration, en attendant les photos de nos chantiers.</p>
+      <p class="chapo">Le même chantier au début et à la fin, photographié par notre équipe. Choisissez un chantier pour voir son avant et son après.</p>
     </div>
   </header>
   <section class="real">
     <div class="wrap">
-      <div class="onglets" role="tablist" aria-label="Type de chantier">
-        <button role="tab" aria-selected="true" data-k="maison">Maison neuve</button>
-        <button role="tab" aria-selected="false" data-k="extension">Agrandissement</button>
-        <button role="tab" aria-selected="false" data-k="cuisine">Cuisine</button>
-        <button role="tab" aria-selected="false" data-k="sdb">Salle de bains</button>
-        <button role="tab" aria-selected="false" data-k="facade">Façade</button>
+      <div class="onglets" role="tablist" aria-label="Chantier">
+        <button role="tab" aria-selected="true" data-k="piscine">Piscine</button>
+        <button role="tab" aria-selected="false" data-k="allee">Allée en bois</button>
+        <button role="tab" aria-selected="false" data-k="dalle">Dalle béton</button>
+        <button role="tab" aria-selected="false" data-k="plancher">Plancher</button>
       </div>
       <div class="real-grille">
-        <div class="aa" data-aa id="aa-real">
-          <img src="img/maison-apres.jpg" alt="" class="apres" draggable="false">
-          <img src="img/maison-avant.jpg" alt="" class="avant" draggable="false">
+        <div class="aa duo" id="aa-real">
+          <figure class="moitie"><img src="img/realisations/P082-720.webp" srcset="img/realisations/P082-720.webp 720w, img/realisations/P082.webp 1080w" sizes="(max-width:900px) 50vw, 340px" alt="Avant : le terrassement de la piscine, une fouille en terre au fond du jardin" draggable="false" id="ba-avant"></figure>
+          <figure class="moitie"><img src="img/realisations/P092-720.webp" srcset="img/realisations/P092-720.webp 720w, img/realisations/P092.webp 1080w" sizes="(max-width:900px) 50vw, 340px" alt="Après : la piscine terminée, avec son escalier et sa plage en dalles de pierre" draggable="false" id="ba-apres"></figure>
           <span class="tag g">Avant</span><span class="tag d">Après</span>
-          <span class="ligne"></span>
-          <span class="poignee" aria-hidden="true"><svg viewBox="0 0 34 20"><use href="#fl"/></svg></span>
-          <span class="illu">Image d'illustration</span>
-          <input type="range" min="0" max="100" value="50" aria-label="Glisser pour comparer avant et après">
+          <span class="ligne" aria-hidden="true"></span>
         </div>
         <div class="fiche" aria-live="polite">
-          <h3 id="f-titre">Maison neuve</h3>
-          <p id="f-texte">Une maison de plain-pied en L, construite sur un terrain nu&nbsp;: fondations, murs en briques, toiture en tuiles canal, menuiseries aluminium, enduit et jardin.</p>
-          <dl><dt>Métiers</dt><dd id="f-metiers">Tous corps d'état</dd><dt>Chantier</dt><dd id="f-type">Construction neuve</dd></dl>
+          <h3 id="f-titre">Piscine dans un jardin</h3>
+          <p id="f-texte">Le terrain est creusé, le bassin monté en blocs béton avec un escalier d'angle, puis enduit. La plage est posée en dalles de pierre.</p>
+          <dl><dt>Métiers</dt><dd id="f-metiers">Terrassement, maçonnerie, réseaux, enduit, dallage</dd><dt>Chantier</dt><dd id="f-type">Piscine</dd></dl>
         </div>
       </div>
     </div>
@@ -794,7 +792,7 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
     <div class="pied-col"><h3>Nos métiers</h3><a href="#services">Maison neuve</a><a href="#services">Agrandissement</a><a href="#services">Rénovation intérieure</a><a href="#services">Gros œuvre</a><a href="#services">Second œuvre et finitions</a></div>
     <div class="pied-col"><h3>Nous joindre</h3><a class="pied-tel" href="tel:+33634315223">06 34 31 52 23</a><p>Toulouse et toute l'Occitanie, dans les 13 départements.</p><a class="btn btn-noir pied-btn" href="#contact">Décrire mon projet</a></div>
   </div>
-  <div class="wrap pied-bas"><span>© 2026 Smile Constructions · Tous travaux, tous corps d'état</span><span>Photos de nos chantiers · avant/après en illustration</span><button type="button" class="pied-hautdepage" onclick="window.scrollTo({top:0,behavior:'smooth'})">Haut de page ↑</button></div>
+  <div class="wrap pied-bas"><span>© 2026 Smile Constructions · Tous travaux, tous corps d'état</span><span>Photos de nos chantiers</span><button type="button" class="pied-hautdepage" onclick="window.scrollTo({top:0,behavior:'smooth'})">Haut de page ↑</button></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -808,21 +806,19 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 <script>
 (function(){
   var data={
-    maison:{t:'Maison neuve',x:"Une maison de plain-pied en L, construite sur un terrain nu : fondations, murs en briques, toiture en tuiles canal, menuiseries aluminium, enduit et jardin.",m:"Tous corps d'état",c:'Construction neuve'},
-    extension:{t:'Agrandissement',x:"Une pièce de vie de 30 m² ajoutée sur le jardin, avec baie vitrée et toit plat, raccordée à la maison existante.",m:'Fondations, maçonnerie, étanchéité, menuiseries, électricité, finitions',c:'Extension'},
-    cuisine:{t:'Cuisine rénovée',x:"Une cuisine des années 80 entièrement reprise : dépose, électricité et plomberie refaites, carrelage, meubles et plan de travail posés.",m:'Démolition, plomberie, électricité, carrelage, menuiserie, peinture',c:'Rénovation intérieure'},
-    sdb:{t:'Salle de bains',x:"Baignoire remplacée par une douche à l'italienne, faïence du sol au plafond, meuble vasque et éclairage neufs.",m:'Plomberie, électricité, étanchéité, faïence, peinture',c:'Rénovation intérieure'},
-    facade:{t:'Façade et extérieurs',x:"Une maison des années 70 reprise par l'extérieur : enduit neuf, menuiseries changées, volets et terrasse refaits.",m:'Maçonnerie, enduit, menuiseries, terrasse',c:'Rénovation'}
+    piscine:{t:'Piscine dans un jardin',x:"Le terrain est creusé, le bassin monté en blocs béton avec un escalier d'angle, puis enduit. La plage est posée en dalles de pierre.",m:'Terrassement, maçonnerie, réseaux, enduit, dallage',c:'Piscine',av:'P082',ap:'P092',aa:"Avant : le terrassement de la piscine, une fouille en terre au fond du jardin",pa:"Après : la piscine terminée, avec son escalier et sa plage en dalles de pierre"},
+    allee:{t:'Allée en bois',x:"Une allée jusqu'à une maison en pierre : le coffrage est posé sur une bâche entre les rochers, puis les lames de bois.",m:'Terrassement, menuiserie extérieure',c:'Aménagement extérieur',av:'P046',ap:'P050',aa:"Avant : le coffrage de l'allée posé sur une bâche, devant une maison en pierre",pa:"Après : l'allée en lames de bois terminée jusqu'à la maison"},
+    dalle:{t:'Dalle béton',x:"Entre deux piliers en blocs, la dalle est ferraillée puis coulée à la pompe et lissée.",m:'Fondations, ferraillage, maçonnerie',c:'Gros œuvre',av:'P078',ap:'P080',aa:"Avant : le ferraillage de la dalle et le bras de la pompe à béton",pa:"Après : la dalle coulée et lissée entre les piliers"},
+    plancher:{t:'Plancher repris',x:"Dans le salon d'une maison ancienne, l'ancien plancher est déposé, de nouvelles solives sont posées, puis le nouveau plancher.",m:'Démolition, charpente, menuiserie',c:'Rénovation intérieure',av:'P061',ap:'P064',aa:"Avant : les nouvelles solives posées devant la cheminée",pa:"Après : le nouveau plancher posé dans le salon"}
   };
-  var aa=document.getElementById('aa-real');
+  var av=document.getElementById('ba-avant'),ap=document.getElementById('ba-apres');
+  function poser(img,id,alt){img.src='img/realisations/'+id+'-720.webp';img.srcset='img/realisations/'+id+'-720.webp 720w, img/realisations/'+id+'.webp 1080w';img.alt=alt}
   function choisir(k){
     var d=data[k];if(!d)return;
     document.querySelectorAll('.onglets button').forEach(function(o){o.setAttribute('aria-selected',o.dataset.k===k)});
-    aa.querySelector('.apres').src='img/'+k+'-apres.jpg';
-    aa.querySelector('.avant').src='img/'+k+'-avant.jpg';
+    poser(av,d.av,d.aa);poser(ap,d.ap,d.pa);
     document.getElementById('f-titre').textContent=d.t;document.getElementById('f-texte').textContent=d.x;
     document.getElementById('f-metiers').textContent=d.m;document.getElementById('f-type').textContent=d.c;
-    if(aa._poser)aa._poser(50);
   }
   document.querySelectorAll('.onglets button').forEach(function(b){b.addEventListener('click',function(){choisir(b.dataset.k)})});
   document.querySelectorAll('[data-onglet]').forEach(function(a){a.addEventListener('click',function(){choisir(a.dataset.onglet)})});

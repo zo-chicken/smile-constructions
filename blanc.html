@@ -456,6 +456,31 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .aa .rond{cursor:grab;touch-action:none;z-index:3}
 .aa.actif .rond{cursor:grabbing}
 .prise::after,.aa .rond::after{content:"";position:absolute;inset:-16px;border-radius:50%}
+/* avant / après de chantier : deux photos côte à côte, sans curseur */
+.aa.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));cursor:default;touch-action:auto}
+.aa.duo .moitie,.hero-paire .moitie{position:relative;margin:0;overflow:hidden;min-width:0}
+.aa.duo .moitie img,.hero-paire .moitie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aa.duo .ligne,.aa.duo .t{z-index:2}
+.cartes>.carte{margin:0;max-width:none}
+/* premier écran : la paire réelle et un petit panneau de verre (réduit à la demande du fondateur, 04/12/2026) */
+.hero.hero-paire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));cursor:default;touch-action:auto;--p:50%}
+.hero-paire .texte .wrap{padding-block:0 24px}
+.hero-paire .texte .panneau{display:block;max-width:390px;padding:16px 18px;border-radius:20px;animation:none;transform:translateZ(0);background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
+.hero-paire .texte h1{font-size:clamp(22px,2.2vw,30px);max-width:none}
+.hero-paire .x-tous{font-size:10.5px;padding:5px 9px 4px;margin-bottom:10px}
+.hero-paire .cote{max-width:none;margin-top:10px}
+.hero-paire .cote p{font-size:13.5px;line-height:1.45;margin:0 0 12px}
+.hero-paire .btn{font-size:14px;padding:10px 16px}
+.hero-paire .btn svg{width:14px;height:11px}
+@media (max-width:700px){
+  .hero.hero-paire{height:74svh;min-height:520px;max-height:760px}
+  .hero-paire .texte .wrap{padding-block:0 14px}
+  .hero-paire .texte .panneau{max-width:none;padding:12px 14px;border-radius:16px}
+  .hero-paire .texte h1{font-size:21px}
+  .hero-paire .x-tous,.hero-paire .cote p{display:none}
+  .hero-paire .etiq{font-size:10px;padding:6px 9px}
+  .hero-paire .etiq .plus{display:none}
+}
 /*car-css*/
 .car{display:flex;flex-direction:column;gap:18px}
 .car-haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
@@ -528,13 +553,11 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 <main>
 <!-- ===================== ACCUEIL ===================== -->
 <div class="vue" data-vue="accueil">
-  <div class="hero" data-aa data-invite>
-    <img class="apres" src="img/maison-apres.jpg" alt="La maison terminée, façade enduite et toiture en tuiles canal, au soleil couchant" draggable="false">
-    <img class="avant" src="img/maison-avant.jpg" alt="Le même terrain pendant les fondations" draggable="false">
-    <span class="etiq g">Le terrain</span><span class="etiq d">Votre maison</span>
-    <input type="range" min="0" max="100" value="42" aria-label="Glisser pour passer du chantier à la maison terminée">
+  <div class="hero hero-paire">
+    <figure class="moitie"><img src="img/realisations/P082-720.webp" srcset="img/realisations/P082-720.webp 720w, img/realisations/P082.webp 1080w" sizes="50vw" alt="Avant : le terrassement de la piscine, une fouille en terre au fond du jardin" draggable="false"></figure>
+    <figure class="moitie"><img src="img/realisations/P092-720.webp" srcset="img/realisations/P092-720.webp 720w, img/realisations/P092.webp 1080w" sizes="50vw" alt="Après : la piscine terminée, avec son escalier et sa plage en dalles de pierre" draggable="false"></figure>
+    <span class="etiq g">Avant<span class="plus"> · terrassement</span></span><span class="etiq d">Après<span class="plus"> · piscine finie</span></span>
     <span class="ligne" aria-hidden="true"></span>
-    <span class="prise" aria-hidden="true"><svg viewBox="250 0 600 640"><use href="#logo" x="250" y="0" width="600" height="640"/></svg></span>
     <div class="texte">
       <div class="wrap"><div class="panneau verre">
         <h1><span class="x-tous">Tous travaux · tous corps d'état</span><span class="l">Des fondations</span><span class="l">aux <span class="mot">finitions<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 Q150 40 296 6" fill="none" stroke="#F2C233" stroke-width="7" stroke-linecap="round"/></svg></span></span></h1>
@@ -544,7 +567,6 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
         </div></div>
       </div>
     </div>
-    <span class="illu">Image d'illustration</span>
   </div>
 
   <div class="ruban" aria-hidden="true"><div class="piste">
@@ -649,7 +671,7 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 <!-- ===================== SERVICES ===================== -->
 <div class="vue" data-vue="services" hidden>
   <header class="tete">
-    <img src="img/etape-toit.jpg" alt="">
+    <img src="img/realisations/P086-large.webp" alt="" style="object-position:50% 55%">
     <div class="wrap"><div class="panneau verre"><span class="sur">Tous corps d'état</span><h1>Tous travaux, une seule équipe</h1><p class="chapo">Vous n'avez pas à chercher un maçon, puis un couvreur, puis un électricien. Nous enchaînons les métiers dans l'ordre et vous tenons au courant à chaque étape.</p></div></div>
   </header>
   <section class="x-travaux">
@@ -686,16 +708,16 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 <!-- ===================== RÉALISATIONS ===================== -->
 <div class="vue" data-vue="realisations" hidden>
   <header class="tete">
-    <img src="img/facade-apres.jpg" alt="">
-    <div class="wrap"><div class="panneau verre"><span class="sur">Avant / après</span><h1>Le chantier, puis le sourire</h1><p class="chapo">Faites glisser le bouton jaune de chaque image pour voir la transformation. Images d'illustration, en attendant les photos de nos chantiers.</p></div></div>
+    <img src="img/realisations/P035-large.webp" alt="" style="object-position:50% 50%">
+    <div class="wrap"><div class="panneau verre"><span class="sur">Avant / après</span><h1>Le chantier, puis le sourire</h1><p class="chapo">Le même chantier au début et à la fin, photographié par notre équipe.</p></div></div>
   </header>
   <section style="background:var(--craie);color:var(--noir)">
     <div class="wrap">
       <div class="cartes">
-        <div class="carte" data-monte><div class="aa" data-aa><img class="apres" src="img/extension-apres.jpg" alt="Maison après agrandissement" draggable="false"><img class="avant" src="img/extension-avant.jpg" alt="Maison avant agrandissement" draggable="false"><span class="t g">Avant</span><span class="t d">Après</span><span class="ligne"></span><span class="rond" aria-hidden="true"><svg viewBox="0 0 34 20"><use href="#fleches"/></svg></span><span class="illu">Illustration</span><input type="range" min="0" max="100" value="50" aria-label="Comparer la maison avant et après l'agrandissement"></div><h3>Agrandissement</h3><p style="color:#55544F">Une pièce de vie de 30 m² sur le jardin, baie vitrée et toit plat.</p></div>
-        <div class="carte" data-monte><div class="aa" data-aa><img class="apres" src="img/cuisine-apres.jpg" alt="Cuisine après rénovation" draggable="false"><img class="avant" src="img/cuisine-avant.jpg" alt="Cuisine avant rénovation" draggable="false"><span class="t g">Avant</span><span class="t d">Après</span><span class="ligne"></span><span class="rond" aria-hidden="true"><svg viewBox="0 0 34 20"><use href="#fleches"/></svg></span><span class="illu">Illustration</span><input type="range" min="0" max="100" value="50" aria-label="Comparer la cuisine avant et après"></div><h3>Cuisine</h3><p style="color:#55544F">Dépose, réseaux refaits, carrelage, meubles et plan de travail posés.</p></div>
-        <div class="carte" data-monte><div class="aa" data-aa><img class="apres" src="img/sdb-apres.jpg" alt="Salle de bains après rénovation" draggable="false"><img class="avant" src="img/sdb-avant.jpg" alt="Salle de bains avant rénovation" draggable="false"><span class="t g">Avant</span><span class="t d">Après</span><span class="ligne"></span><span class="rond" aria-hidden="true"><svg viewBox="0 0 34 20"><use href="#fleches"/></svg></span><span class="illu">Illustration</span><input type="range" min="0" max="100" value="50" aria-label="Comparer la salle de bains avant et après"></div><h3>Salle de bains</h3><p style="color:#55544F">Douche à l'italienne, faïence du sol au plafond, meuble vasque neuf.</p></div>
-        <div class="carte" data-monte><div class="aa" data-aa><img class="apres" src="img/facade-apres.jpg" alt="Façade après rénovation" draggable="false"><img class="avant" src="img/facade-avant.jpg" alt="Façade avant rénovation" draggable="false"><span class="t g">Avant</span><span class="t d">Après</span><span class="ligne"></span><span class="rond" aria-hidden="true"><svg viewBox="0 0 34 20"><use href="#fleches"/></svg></span><span class="illu">Illustration</span><input type="range" min="0" max="100" value="50" aria-label="Comparer la façade avant et après"></div><h3>Façade</h3><p style="color:#55544F">Enduit neuf, menuiseries changées, volets et terrasse refaits.</p></div>
+        <div class="carte"><div class="aa duo"><figure class="moitie"><img src="img/realisations/P082-720.webp" srcset="img/realisations/P082-720.webp 720w, img/realisations/P082.webp 1080w" sizes="(max-width:860px) 50vw, 320px" alt="Avant : le terrassement de la piscine, une fouille en terre au fond du jardin" draggable="false"></figure><figure class="moitie"><img src="img/realisations/P092-720.webp" srcset="img/realisations/P092-720.webp 720w, img/realisations/P092.webp 1080w" sizes="(max-width:860px) 50vw, 320px" alt="Après : la piscine terminée, avec son escalier et sa plage en dalles de pierre" draggable="false"></figure><span class="t g">Avant</span><span class="t d">Après</span><span class="ligne" aria-hidden="true"></span></div><h3>Piscine dans un jardin</h3><p style="color:#55544F">Terrassement, bassin en blocs béton, escalier d'angle, enduit, plage en dalles de pierre.</p></div>
+        <div class="carte"><div class="aa duo"><figure class="moitie"><img src="img/realisations/P046-720.webp" srcset="img/realisations/P046-720.webp 720w, img/realisations/P046.webp 1080w" sizes="(max-width:860px) 50vw, 320px" alt="Avant : le coffrage de l'allée posé sur une bâche, devant une maison en pierre" draggable="false"></figure><figure class="moitie"><img src="img/realisations/P050-720.webp" srcset="img/realisations/P050-720.webp 720w, img/realisations/P050.webp 1080w" sizes="(max-width:860px) 50vw, 320px" alt="Après : l'allée en lames de bois terminée jusqu'à la maison" draggable="false"></figure><span class="t g">Avant</span><span class="t d">Après</span><span class="ligne" aria-hidden="true"></span></div><h3>Allée en bois</h3><p style="color:#55544F">Coffrage posé sur une bâche entre les rochers, puis lames de bois jusqu'à la maison en pierre.</p></div>
+        <div class="carte"><div class="aa duo"><figure class="moitie"><img src="img/realisations/P078-720.webp" srcset="img/realisations/P078-720.webp 720w, img/realisations/P078.webp 1080w" sizes="(max-width:860px) 50vw, 320px" alt="Avant : le ferraillage de la dalle et le bras de la pompe à béton" draggable="false"></figure><figure class="moitie"><img src="img/realisations/P080-720.webp" srcset="img/realisations/P080-720.webp 720w, img/realisations/P080.webp 1080w" sizes="(max-width:860px) 50vw, 320px" alt="Après : la dalle coulée et lissée entre les piliers" draggable="false"></figure><span class="t g">Avant</span><span class="t d">Après</span><span class="ligne" aria-hidden="true"></span></div><h3>Dalle béton</h3><p style="color:#55544F">Ferraillage entre deux piliers en blocs, coulage à la pompe, puis lissage.</p></div>
+        <div class="carte"><div class="aa duo"><figure class="moitie"><img src="img/realisations/P061-720.webp" srcset="img/realisations/P061-720.webp 720w, img/realisations/P061.webp 1080w" sizes="(max-width:860px) 50vw, 320px" alt="Avant : les nouvelles solives posées devant la cheminée" draggable="false"></figure><figure class="moitie"><img src="img/realisations/P064-720.webp" srcset="img/realisations/P064-720.webp 720w, img/realisations/P064.webp 1080w" sizes="(max-width:860px) 50vw, 320px" alt="Après : le nouveau plancher posé dans le salon" draggable="false"></figure><span class="t g">Avant</span><span class="t d">Après</span><span class="ligne" aria-hidden="true"></span></div><h3>Plancher repris</h3><p style="color:#55544F">Dans le salon d'une maison ancienne : nouvelles solives, puis nouveau plancher.</p></div>
       </div>
     </div>
   </section>
@@ -772,7 +794,7 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
     <div class="pied-col"><h3>Nos métiers</h3><a href="#services">Maison neuve</a><a href="#services">Agrandissement</a><a href="#services">Rénovation intérieure</a><a href="#services">Gros œuvre</a><a href="#services">Second œuvre et finitions</a></div>
     <div class="pied-col"><h3>Nous joindre</h3><p>Toulouse et toute l'Occitanie, dans les 13 départements.</p><a class="pied-lien" href="#contact">Remplir le questionnaire</a></div>
   </div>
-  <div class="wrap pied-bas"><span>© 2026 Smile Constructions · Tous travaux, tous corps d'état</span><span>Photos de nos chantiers · avant/après en illustration</span><button type="button" class="pied-hautdepage" onclick="window.scrollTo({top:0,behavior:'smooth'})">Haut de page ↑</button></div>
+  <div class="wrap pied-bas"><span>© 2026 Smile Constructions · Tous travaux, tous corps d'état</span><span>Photos de nos chantiers · étapes en illustration</span><button type="button" class="pied-hautdepage" onclick="window.scrollTo({top:0,behavior:'smooth'})">Haut de page ↑</button></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
