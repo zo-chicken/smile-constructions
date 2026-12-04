@@ -24,6 +24,11 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+/* La flèche reste la même partout, même sur les textes (demande du fondateur, 04/12/2026) :
+   la main sur ce qui se clique, le « I » seulement dans les cases où l'on écrit. */
+html{cursor:default}
+a,button,summary,label,select,[role="button"]{cursor:pointer}
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),textarea,[contenteditable="true"]{cursor:text}
 body{margin:0;background:var(--fond);color:var(--noir);font-family:var(--f);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -833,12 +838,12 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-<script src="js/site.js?v=mx98nw14"></script>
-<script src="js/carrousel.js?v=mx98nw14"></script>
-<script src="js/maison3d.js?v=mx98nw14"></script>
-<script src="js/occitanie.js?v=mx98nw14"></script>
-<script src="js/carte.js?v=mx98nw14"></script>
-<script src="js/questionnaire.js?v=mx98nw14"></script>
+<script src="js/site.js?v=mx98rflx"></script>
+<script src="js/carrousel.js?v=mx98rflx"></script>
+<script src="js/maison3d.js?v=mx98rflx"></script>
+<script src="js/occitanie.js?v=mx98rflx"></script>
+<script src="js/carte.js?v=mx98rflx"></script>
+<script src="js/questionnaire.js?v=mx98rflx"></script>
 <script>
 (function(){
   var E=[
