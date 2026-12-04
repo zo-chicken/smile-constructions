@@ -5,7 +5,7 @@
 // Sans mouvement si l'appareil demande moins d'animations.
 (function () {
   var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var VITESSE = 18;      // pixels par seconde : très lent
+  var VITESSE = 27;      // pixels par seconde : lent (18 au départ, +50 % à la demande du fondateur)
   var ATTENTE = 8000;    // après un toucher, une flèche ou un glissement du doigt, il repart au bout de 8 s
   var FIN = 1800;        // s'il y a trop peu de photos pour tourner (un filtre) : pause au bout, puis retour en fondu
 
