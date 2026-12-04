@@ -462,16 +462,25 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .aa.duo .moitie img,.hero-paire .moitie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .aa.duo .ligne,.aa.duo .t{z-index:2}
 .cartes>.carte{margin:0;max-width:none}
-/* premier écran : la paire réelle et un petit panneau de verre (réduit à la demande du fondateur, 04/12/2026) */
+/* premier écran : la paire réelle et un bandeau de verre bas et compact sur toute la largeur, avec le bouton (demandes du fondateur, 04/12/2026) */
 .hero.hero-paire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));cursor:default;touch-action:auto;--p:50%}
 .hero-paire .texte .wrap{padding-block:0 24px}
-.hero-paire .texte .panneau{display:block;max-width:390px;padding:16px 18px;border-radius:20px;animation:none;transform:translateZ(0);background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
+.hero-paire .texte .panneau{display:block;max-width:none;padding:16px 18px;border-radius:20px;animation:none;transform:translateZ(0);background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
 .hero-paire .texte h1{font-size:clamp(22px,2.2vw,30px);max-width:none}
 .hero-paire .x-tous{font-size:10.5px;padding:5px 9px 4px;margin-bottom:10px}
 .hero-paire .cote{max-width:none;margin-top:10px}
 .hero-paire .cote p{font-size:13.5px;line-height:1.45;margin:0 0 12px}
 .hero-paire .btn{font-size:14px;padding:10px 16px}
 .hero-paire .btn svg{width:14px;height:11px}
+@media (min-width:701px){
+  .hero-paire .texte .panneau{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:14px 16px 14px 24px}
+  .hero-paire .texte h1 .l{display:inline}
+  .hero-paire .texte h1 .l+.l::before{content:" "}
+  .hero-paire .x-tous{margin-bottom:6px}
+  .hero-paire .cote{display:flex;align-items:center;gap:24px;margin-top:0;flex:1 1 460px;justify-content:flex-end}
+  .hero-paire .cote p{margin:0;max-width:34em}
+  .hero-paire .btn{flex:none;white-space:nowrap;font-size:15px;padding:13px 22px}
+}
 @media (max-width:700px){
   .hero.hero-paire{height:74svh;min-height:520px;max-height:760px}
   .hero-paire .texte .wrap{padding-block:0 14px}
@@ -562,7 +571,7 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
       <div class="wrap"><div class="panneau verre">
         <h1><span class="x-tous">Tous travaux · tous corps d'état</span><span class="l">Des fondations</span><span class="l">aux <span class="mot">finitions<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 Q150 40 296 6" fill="none" stroke="#F2C233" stroke-width="7" stroke-linecap="round"/></svg></span></span></h1>
         <div class="cote">
-          <p><strong>Tous travaux du bâtiment, de A à Z.</strong> Smile Constructions construit, agrandit et rénove votre maison en Occitanie. Un seul interlocuteur, 15 ans de métier et plus de 200 chantiers réalisés.</p>
+          <p><strong>Tous travaux du bâtiment, de A à Z.</strong> Smile Constructions construit, agrandit et rénove votre maison en Occitanie. Un seul interlocuteur, 25 ans de métier et 5&nbsp;000 chantiers réalisés.</p>
           <a class="btn btn-j" href="#contact">Parler de mon projet <svg aria-hidden="true"><use href="#go"/></svg></a>
         </div></div>
       </div>
@@ -601,8 +610,8 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
   </section>
 <section class="x-chiffres">
     <div class="wrap"><ul class="x-chif" data-monte>
-      <li><b>15</b><span>ans d'expérience</span></li>
-      <li><b>200+</b><span>chantiers réalisés</span></li>
+      <li><b>25</b><span>ans d'expérience</span></li>
+      <li><b>5&nbsp;000</b><span>chantiers réalisés</span></li>
       <li><b>13</b><span>départements d'Occitanie</span></li>
       <li><b>1</b><span>seul interlocuteur</span></li>
     </ul></div>
@@ -640,7 +649,7 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
     <div class="wrap">
       <div class="x-ent" data-monte><h2>Pourquoi <span class="x-mark">Smile Constructions</span></h2><p>Avec les meilleurs artisans à vos côtés.</p></div>
       <div class="x-quatre" data-monte>
-        <article><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 13v12l8 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><h3>15 ans, 200 chantiers</h3><p>Quinze ans de métier et plus de deux cents chantiers réalisés en Occitanie.</p></article>
+        <article><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 13v12l8 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><h3>25 ans, 5&nbsp;000 chantiers</h3><p>Vingt-cinq ans de métier et 5&nbsp;000 chantiers réalisés en Occitanie.</p></article>
         <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M12 40V22l12-10 12 10v18" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M20 40V30h8v10" fill="none" stroke="currentColor" stroke-width="4"/></svg><h3>Tous corps d'état</h3><p>Du terrassement à la peinture, chaque métier est confié à nos artisans.</p></article>
         <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 8h14a3 3 0 0 1 3 3v26a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="34" r="2.5" fill="currentColor"/></svg><h3>Un seul interlocuteur</h3><p>Une seule personne à appeler, qui connaît tout votre chantier.</p></article>
         <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 26c0 8 6 14 14 14s14-6 14-14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="16" r="3" fill="currentColor"/><circle cx="31" cy="16" r="3" fill="currentColor"/></svg><h3>Neuf ou rénovation</h3><p>Maison neuve, agrandissement ou rénovation intérieure&nbsp;: la même exigence.</p></article>
@@ -787,7 +796,7 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
   <div class="wrap pied-haut">
     <div class="pied-marque">
       <a class="marque" href="#accueil" aria-label="Smile Constructions, accueil"><svg viewBox="250 0 600 640" aria-hidden="true"><use href="#logo" x="250" y="0" width="600" height="640"/></svg><b>SMILE<span>CONSTRUCTIONS</span></b></a>
-      <p>Tous travaux du bâtiment en Occitanie, des fondations aux finitions. 15 ans d'expérience, plus de 200 chantiers réalisés.</p>
+      <p>Tous travaux du bâtiment en Occitanie, des fondations aux finitions. 25 ans d'expérience, 5&nbsp;000 chantiers réalisés.</p>
       <span class="pied-slogan">Construisez avec le sourire&nbsp;!</span>
     </div>
     <nav class="pied-col" aria-label="Pages du site"><h3>Le site</h3><a href="#accueil">Accueil</a><a href="#services">Tous travaux</a><a href="#realisations">Réalisations</a><a href="#maquette-3d">Maison 3D</a><a href="#contact">Contact</a></nav>
