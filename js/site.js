@@ -93,6 +93,29 @@
   // ——— apparitions au défilement (le contenu reste lisible sans) ———
   // (demande du fondateur, 24/11/2026) : aucune apparition au défilement, tout est déjà en place.
 
+  // ——— chiffres qui montent de 0 (demande du fondateur, 04/12/2026) ———
+  // Les vrais chiffres sont écrits dans la page ; on part de 0 seulement si le compteur peut tourner,
+  // et on compte quand le bloc arrive à l'écran, une seule fois.
+  var comptes=[].slice.call(document.querySelectorAll('[data-compte]'));
+  function ecrire(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  if(comptes.length&&!reduit&&'IntersectionObserver' in window){
+    comptes.forEach(function(el){el.textContent='0'});
+    var vus=new IntersectionObserver(function(e){
+      e.forEach(function(x){
+        if(!x.isIntersecting)return;
+        vus.unobserve(x.target);
+        var els=[].slice.call(x.target.querySelectorAll('[data-compte]')),t0=null,duree=2200;
+        requestAnimationFrame(function pas(t){
+          if(t0===null)t0=t;
+          var k=Math.min(1,(t-t0)/duree),e2=k===1?1:1-Math.pow(2,-10*k);
+          els.forEach(function(el){el.textContent=ecrire(Math.round(+el.dataset.compte*e2))});
+          if(k<1)requestAnimationFrame(pas);
+        });
+      });
+    },{threshold:.5});
+    document.querySelectorAll('.x-chif').forEach(function(b){vus.observe(b)});
+  }
+
   // ——— formulaire de maquette ———
   var f=document.getElementById('form');
   if(f)f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('merci').hidden=false});

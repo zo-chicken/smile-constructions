@@ -220,7 +220,11 @@ section{padding-block:110px}
 .x-chiffres{padding-block:0 20px}
 .x-chif{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .x-chif li{background:var(--blanc);border:1px solid var(--gris);border-radius:24px;padding:24px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.x-chif b{font-weight:900;font-size:clamp(40px,5.4vw,76px);line-height:.9;font-variant-numeric:tabular-nums}
+.x-chif b{font-weight:900;font-size:clamp(40px,5.4vw,76px);line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.x-chif .plus{font-style:normal;font-size:.7em;vertical-align:.2em;margin-right:.02em}
+.x-chif b>span{font:inherit;color:inherit}
+/* « +5 000 » fait environ 3,4 fois la taille du texte : la taille suit la largeur de la carte pour ne jamais dépasser */
+@supports (container-type:inline-size){.x-chif li{container-type:inline-size}.x-chif b{font-size:min(76px,28cqi)}}
 .x-chif li:first-child{background:var(--jaune);border-color:var(--jaune)}
 .x-chif span{font-weight:600;color:var(--sable);font-size:15px}
 .x-chif li:first-child span{color:var(--noir)}
@@ -631,9 +635,9 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
   </section>
 <section class="x-chiffres">
     <div class="wrap"><ul class="x-chif" data-monte>
-      <li><b>25</b><span>ans d'expérience</span></li>
-      <li><b>5&nbsp;000</b><span>chantiers réalisés</span></li>
-      <li><b>13</b><span>départements d'Occitanie</span></li>
+      <li><b><i class="plus">+</i><span data-compte="25">25</span></b><span>ans d'expérience</span></li>
+      <li><b><i class="plus">+</i><span data-compte="5000">5&nbsp;000</span></b><span>chantiers réalisés</span></li>
+      <li><b><span data-compte="13">13</span></b><span>départements d'Occitanie</span></li>
       <li><b>1</b><span>seul interlocuteur</span></li>
     </ul></div>
   </section>
@@ -829,12 +833,12 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-<script src="js/site.js"></script>
-<script src="js/carrousel.js"></script>
-<script src="js/maison3d.js"></script>
-<script src="js/occitanie.js"></script>
-<script src="js/carte.js"></script>
-<script src="js/questionnaire.js"></script>
+<script src="js/site.js?v=mx98nw14"></script>
+<script src="js/carrousel.js?v=mx98nw14"></script>
+<script src="js/maison3d.js?v=mx98nw14"></script>
+<script src="js/occitanie.js?v=mx98nw14"></script>
+<script src="js/carte.js?v=mx98nw14"></script>
+<script src="js/questionnaire.js?v=mx98nw14"></script>
 <script>
 (function(){
   var E=[
