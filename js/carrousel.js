@@ -118,7 +118,7 @@
       if (i !== dernierI || n !== dernierN) {   // on n'écrit dans la page que si quelque chose change
         outI.textContent = n ? i + 1 : 0;
         outN.textContent = n;
-        barre.style.width = (n ? ((i + 1) / n) * 100 : 0) + '%';
+        barre.style.transform = 'translateX(' + ((n ? ((i + 1) / n) * 100 : 0) - 100) + '%)';
         dernierI = i; dernierN = n;
       }
       var dp = !L && p <= 4;

@@ -7,10 +7,14 @@
 <meta name="description" content="Smile Constructions : tous travaux du bâtiment en Occitanie, maison neuve, agrandissement, rénovation. Maquette du site.">
 <title>Smile Constructions · Blanc</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
+<!-- Vitesse (04/12/2026) : la police est sur le site (plus d'attente chez Google), et les deux images
+     du premier écran partent dès la première ligne de la page, avant les styles. -->
+<link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/maison-avant-720.webp" imagesrcset="img/maison-avant-720.webp 720w, img/maison-avant-1080.webp 1080w, img/maison-avant.webp 1536w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/maison-apres-720.webp" imagesrcset="img/maison-apres-720.webp 720w, img/maison-apres-1080.webp 1080w, img/maison-apres.webp 1536w" imagesizes="100vw" fetchpriority="high">
 <style>
+/* Rubik (police libre SIL OFL), latin : une seule police variable 400 à 900 pour tous les poids */
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Mise en page : la maison plein cadre, en plein jour. Le premier écran est le curseur
    avant/après : on tire la barre jaune et le chantier devient la maison. Fond blanc chaud,
    texte noir du logo, jaune de signalétique, panneaux de verre blanc.
@@ -126,10 +130,10 @@ section{padding-block:110px}
 .illu{position:absolute;right:12px;top:96px;z-index:8;font-size:11px;color:rgba(30,30,28,.7);background:rgba(255,255,255,.6);padding:3px 8px;border-radius:999px}
 @media (prefers-reduced-motion:no-preference){
   .texte .panneau{animation:monte .9s var(--ease) .1s both}
-  .texte h1 .mot path{stroke-dasharray:400;stroke-dashoffset:400;animation:trace .9s cubic-bezier(.6,0,.2,1) .7s forwards}
+  .texte h1 .mot svg{transform-origin:0 50%;animation:trace .9s cubic-bezier(.6,0,.2,1) .7s both}
 }
 @keyframes monte{from{transform:translateY(30px)}to{transform:none}}
-@keyframes trace{to{stroke-dashoffset:0}}
+@keyframes trace{from{transform:scaleX(0)}to{transform:none}}
 @media (max-width:700px){
   .hero{height:100svh;min-height:640px;max-height:920px}
   .etiq{top:86px;font-size:11px}.illu{top:auto;bottom:6px}
@@ -549,7 +553,7 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .car-btn:focus-visible{opacity:1;outline:2px solid var(--noir);outline-offset:-4px;border-radius:12px}
 .car-btn:disabled{opacity:.18;cursor:default;transform:none}
 .car-barre{height:6px;border-radius:99px;overflow:hidden}
-.car-barre span{display:block;height:100%;width:0;background:var(--jaune);border-radius:99px;transition:width .3s var(--ease)}
+.car-barre span{display:block;height:100%;width:100%;background:var(--jaune);border-radius:99px;transform:translateX(-100%);transition:transform .3s var(--ease)}
 @media (max-width:700px){.car-diapo{height:min(64vh,470px)}.car-verre h3{font-size:15px}.car-compte{margin-left:0}
   .car-filtres{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding:3px max(20px,env(safe-area-inset-left,0px));width:100vw}
   .car-filtres::-webkit-scrollbar{display:none}.car-filtres button{flex:none}}
@@ -847,11 +851,11 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
   <div class="wrap pied-bas"><span>© 2026 Smile Constructions · Tous travaux, tous corps d'état</span><span>Photos de nos chantiers · premier écran et étapes en illustration</span><button type="button" class="pied-hautdepage" onclick="window.scrollTo({top:0,behavior:'smooth'})">Haut de page ↑</button></div>
 </footer>
 
-<script src="js/site.js?v=mx9b7yf4"></script>
-<script src="js/carrousel.js?v=mx9b7yf4"></script>
-<script src="js/occitanie.js?v=mx9b7yf4"></script>
-<script src="js/carte.js?v=mx9b7yf4"></script>
-<script src="js/questionnaire.js?v=mx9b7yf4"></script>
+<script src="js/site.js?v=mx9bpup5"></script>
+<script src="js/carrousel.js?v=mx9bpup5"></script>
+<script src="js/occitanie.js?v=mx9bpup5"></script>
+<script src="js/carte.js?v=mx9bpup5"></script>
+<script src="js/questionnaire.js?v=mx9bpup5"></script>
 <script>
 (function(){
   var E=[
