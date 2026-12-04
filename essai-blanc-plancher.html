@@ -476,6 +476,18 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
   .hero-paire .cote p{margin:0;max-width:34em}
   .hero-paire .btn{flex:none;white-space:nowrap;font-size:15px;padding:13px 22px}
 }
+/* bandeau agrandi d'environ 1,75 fois sur ordinateur (demande du fondateur, 04/12/2026) */
+@media (min-width:701px){
+  .hero-paire .texte .wrap{max-width:1760px;padding-block:0 30px}
+  .hero-paire .texte .panneau{gap:14px 44px;padding:22px 26px 22px 38px;border-radius:30px}
+  .hero-paire .texte h1{font-size:clamp(30px,3.2vw,52px)}
+  .hero-paire .x-tous{font-size:clamp(11px,.95vw,16px);padding:.5em .9em .4em;margin-bottom:10px}
+  .hero-paire .cote{gap:32px;flex:1 1 0;min-width:min(100%,520px);justify-content:flex-start}
+  .hero-paire .cote .btn{margin-left:auto}
+  .hero-paire .cote p{font-size:clamp(14px,1.15vw,20px);line-height:1.45;max-width:32em;min-width:0}
+  .hero-paire .btn{font-size:clamp(15px,1.35vw,24px);padding:.85em 1.45em}
+  .hero-paire .btn svg{width:1em;height:.8em}
+}
 @media (max-width:700px){
   .hero.hero-paire{height:74svh;min-height:520px;max-height:760px}
   .hero-paire .texte .wrap{padding-block:0 14px}
