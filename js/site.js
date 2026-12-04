@@ -19,14 +19,43 @@
 
   // ——— pages ———
   var courante=null;
+  // La maison 3D (three.js, environ 600 Ko) ne se charge qu'en ouvrant sa page, pas au démarrage du site.
+  var version=(document.currentScript&&document.currentScript.src.split('?')[1])||'';
+  var trois=null;
+  function charger3D(){
+    if(trois||window.THREE||!document.querySelector('[data-maison3d]'))return;
+    trois=true;
+    var fichiers=['https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js',
+      'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js',
+      'js/maison3d.js'+(version?'?'+version:'')];
+    (function suivant(i){
+      if(i>=fichiers.length)return;
+      var s=document.createElement('script');s.src=fichiers[i];
+      s.onload=function(){suivant(i+1)};
+      s.onerror=function(){trois=null};
+      document.body.appendChild(s);
+    })(0);
+  }
+  // Les photos des pages cachées n'ont pas leur adresse dans la page (data-src) : elles ne se
+  // téléchargent qu'en ouvrant la page (celles du bas, à l'approche, grâce à loading="lazy").
+  // Le carrousel gère les siennes.
+  function reveler(v){
+    v.querySelectorAll('img[data-src]').forEach(function(i){
+      if(i.closest('.car-piste'))return;
+      if(i.dataset.srcset){i.srcset=i.dataset.srcset;i.removeAttribute('data-srcset')}
+      i.src=i.dataset.src;i.removeAttribute('data-src');
+    });
+  }
   function afficher(){
     var h=(location.hash||'').replace('#','');
     if(noms.indexOf(h)<0)h=noms[0];
     if(h===courante)return;
     courante=h;
+    if(h==='maquette-3d')charger3D();
     vues.forEach(function(v){
       var on=v.dataset.vue===h;
       v.hidden=!on;
+      if(on)reveler(v);
       if(on&&!reduit){v.classList.remove('entre');void v.offsetWidth;v.classList.add('entre')}
     });
     document.querySelectorAll('[data-lien]').forEach(function(a){

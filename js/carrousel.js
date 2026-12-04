@@ -27,6 +27,27 @@
         copies.push(c);
       });
     }
+    // Chargement à la demande : une photo (ou sa copie) n'est téléchargée que lorsqu'elle arrive
+    // à moins d'un écran de largeur de la zone visible, et seulement quand le carrousel approche de l'écran.
+    var aCharger = Array.prototype.slice.call(piste.querySelectorAll('img[data-src]'));
+    function charger(img) {
+      if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); }
+      if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+    }
+    if ('IntersectionObserver' in window) {
+      var proche = new IntersectionObserver(function (e) {
+        e.forEach(function (x) { if (x.isIntersecting) { charger(x.target); proche.unobserve(x.target); } });
+      }, { root: piste, rootMargin: '0px 100% 0px 100%' });
+      var pres = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        pres.disconnect();
+        aCharger.forEach(function (img) { proche.observe(img); });
+      }, { rootMargin: '600px 0px' });
+      pres.observe(piste);
+    } else {
+      aCharger.forEach(charger);
+    }
+
     // Défilement continu : le magnétisme des photos est coupé, sinon il ramènerait la piste en arrière.
     var aimant = auto ? 'none' : '';
     piste.style.scrollSnapType = aimant;
