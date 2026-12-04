@@ -485,13 +485,15 @@ h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
   .hero-paire .etiq{font-size:10px;padding:6px 9px}
   .hero-paire .etiq .plus{display:none}
 }
-/* bouton du premier écran : flèches collées au logo, sur le même fond jaune, comme les anciens boutons (demande du fondateur, 04/12/2026) */
-.hero-paire .prise{display:flex;align-items:center;justify-content:center;gap:2px;width:136px;margin-left:-68px;border-radius:26px}
+/* bouton du premier écran : le carré jaune reste autour de la maison, et deux petites oreilles jaunes
+   avec une flèche noire viennent s'y coller à gauche et à droite (demande du fondateur, 04/12/2026) */
 .hero-paire.actif .prise{border-radius:26px}
-.prise .fl{display:grid;place-items:center;flex:none}
-.prise .fl svg{width:20px;height:20px}
-.prise .fl path{stroke-width:3}
-@media (max-width:700px){.hero-paire .prise{width:106px;margin-left:-53px;border-radius:20px}.hero-paire.actif .prise{border-radius:20px}.prise .fl svg{width:16px;height:16px}}
+.prise .fl{position:absolute;top:50%;width:30px;height:48px;margin-top:-24px;background:var(--jaune);border:3px solid var(--blanc);display:grid;place-items:center;z-index:-1}
+.prise .fl.g{left:-30px;border-right:0;border-radius:16px 0 0 16px;padding-left:2px}
+.prise .fl.d{right:-30px;border-left:0;border-radius:0 16px 16px 0;padding-right:2px}
+.prise .fl svg{width:16px;height:16px}
+.prise .fl path{stroke:#141412;stroke-width:3}
+@media (max-width:700px){.hero-paire.actif .prise{border-radius:20px}.prise .fl{width:24px;height:38px;margin-top:-19px}.prise .fl.g{left:-24px;border-radius:12px 0 0 12px}.prise .fl.d{right:-24px;border-radius:0 12px 12px 0}.prise .fl svg{width:13px;height:13px}}
 /*car-css*/
 .car{display:flex;flex-direction:column;gap:18px}
 .car-haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
