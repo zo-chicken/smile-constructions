@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+# Maquette : les pages portent noindex tant que CACHE_GOOGLE vaut true.
+Sitemap: https://zo-chicken.github.io/smile-constructions/sitemap.xml

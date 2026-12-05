@@ -1,5 +1,5 @@
-// Smile Constructions : mémoire du site sur l'appareil (publication mx9bpup5).
-var CACHE = 'smile-mx9bpup5';
+// Smile Constructions : mémoire du site sur l'appareil (publication mx9yn1sv).
+var CACHE = 'smile-mx9yn1sv';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (noms) {

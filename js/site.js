@@ -46,9 +46,50 @@
       i.src=i.dataset.src;i.removeAttribute('data-src');
     });
   }
-  function afficher(){
+  // Deux façons de naviguer (05/12/2026) :
+  // - site en ligne (<html data-routage="pages">, ajouté à la construction) : chaque page a sa vraie adresse
+  //   (…/tous-travaux, …/realisations…) pour que Google voie chaque page ; un clic change de page sans
+  //   recharger, comme avant ;
+  // - Artifact et version d'origine : liens en « # » sur une seule adresse.
+  var PAGES={accueil:'',services:'tous-travaux',realisations:'realisations','maquette-3d':'maison-3d',contact:'contact'};
+  var parPages=document.documentElement.getAttribute('data-routage')==='pages';
+  var racine=document.currentScript?new URL('../',document.currentScript.src.split('?')[0]).pathname:'/';
+  function vueDuChemin(chemin){
+    var rel=chemin.indexOf(racine)===0?chemin.slice(racine.length):chemin;
+    rel=rel.replace(/\/+$/,'').replace(/\.html$/,'');
+    if(rel===''||rel==='index'||rel==='blanc')return 'accueil';
+    for(var k in PAGES)if(PAGES[k]===rel)return k;
+    return null;
+  }
+  function vueDeLAdresse(){
     var h=(location.hash||'').replace('#','');
-    if(noms.indexOf(h)<0)h=noms[0];
+    if(noms.indexOf(h)>=0)return h;
+    return (parPages&&vueDuChemin(location.pathname))||noms[0];
+  }
+  function vueDuLien(a){
+    var href=a.getAttribute('href')||'';
+    if(href.charAt(0)==='#'){var n=href.slice(1);return noms.indexOf(n)>=0?n:null}
+    if(!parPages)return null;
+    var u;try{u=new URL(a.href,location.href)}catch(e){return null}
+    if(u.origin!==location.origin)return null;
+    var v=vueDuChemin(u.pathname);return v&&noms.indexOf(v)>=0?v:null;
+  }
+  function adresseDe(v){return racine+PAGES[v]}
+  if(parPages){
+    document.addEventListener('click',function(e){
+      if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;
+      var v=vueDuLien(a);if(!v)return;
+      e.preventDefault();
+      if(location.pathname!==adresseDe(v)||location.hash)history.pushState(null,'',adresseDe(v));
+      afficher();
+    });
+    window.addEventListener('popstate',afficher);
+  }
+  function afficher(){
+    var h=vueDeLAdresse();
+    // une ancienne adresse en « # » (lien partagé avant) devient la vraie adresse de la page
+    if(parPages&&location.hash&&noms.indexOf(location.hash.slice(1))>=0)history.replaceState(null,'',adresseDe(h));
     if(h===courante)return;
     courante=h;
     if(h==='maquette-3d')charger3D();
@@ -59,8 +100,10 @@
       if(on&&!reduit){v.classList.remove('entre');void v.offsetWidth;v.classList.add('entre')}
     });
     document.querySelectorAll('[data-lien]').forEach(function(a){
-      if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+      if(vueDuLien(a)===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
+    var vueH=document.querySelector('[data-vue="'+h+'"]');
+    if(vueH&&vueH.getAttribute('data-titre'))document.title=vueH.getAttribute('data-titre');
     document.body.dataset.page=h;
     fermerMenu();
     enHaut();
